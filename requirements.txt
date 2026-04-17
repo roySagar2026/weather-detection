@@ -1,0 +1,25 @@
+# ============================================================
+# requirements.txt — Python Dependencies for WeatherLens
+# ============================================================
+# Install everything with:
+#     pip install -r requirements.txt
+#
+# Each library is pinned to a minimum version.
+# Using a virtual environment is strongly recommended.
+# ============================================================
+
+# ── GUI Framework ────────────────────────────────────────────
+# PyQt5 provides the entire desktop window, widgets, and event
+# loop.  PyQt5-sip is the C-extension bridge (auto-installed).
+PyQt5>=5.15.0
+
+# ── HTTP / Networking ────────────────────────────────────────
+# 'requests' is used by weather_service.py to call the
+# OpenWeatherMap API over HTTPS.
+requests>=2.28.0
+
+# ── (Optional) Environment variable management ───────────────
+# python-dotenv lets you store your API key in a .env file
+# instead of hardcoding it in config.py.
+# If you prefer .env files, uncomment the line below:
+# python-dotenv>=1.0.0

@@ -1,70 +1,105 @@
-# 🌦️ WeatherLens — Desktop Weather Application
+<div align="center">
 
-A modern, production-quality desktop weather app built with **Python + PyQt5**.
-It fetches real-time weather data from OpenWeatherMap and displays it on a
-dynamic background that changes with the weather condition.
+# 🌦️ WeatherLens
 
----
+### Modern Desktop Weather Application built with Python & PyQt5
 
-## 📸 Preview
+<img src="https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+<img src="https://img.shields.io/badge/PyQt5-GUI-41CD52?style=for-the-badge&logo=qt&logoColor=white" />
+<img src="https://img.shields.io/badge/OpenWeatherMap-API-orange?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" />
 
-```
-┌─────────────────────────────────────────────────────────┐
-│  🔍  Search for a city…                       [ Search ] │
-│                                                          │
-│  ☀️                       │  Toronto                     │
-│  43°                      │  CA                          │
-│  Clear Sky                │  ┌──────────┐ ┌──────────┐  │
-│                           │  │ HUMIDITY │ │FEELS LIKE│  │
-│                           │  │   68%    │ │   45°C   │  │
-│                           │  └──────────┘ └──────────┘  │
-│                           │  ┌──────────┐ ┌──────────┐  │
-│                           │  │   WIND   │ │VISIBILITY│  │
-│                           │  │ 3.2 m/s  │ │  10 km   │  │
-│                           │  └──────────┘ └──────────┘  │
-└─────────────────────────────────────────────────────────┘
-```
+<br/>
+
+A clean, modern, production-quality desktop weather application featuring  
+real-time weather updates, dynamic backgrounds, and glassmorphism-inspired UI.
+
+</div>
 
 ---
 
-## ✅ Features
+# ✨ Features
 
+<table>
+<tr>
+<td width="50%">
+
+### 🌍 Weather Features
 - 🔍 Search any city worldwide
-- 🌡️ Live temperature, feels-like, humidity, wind, visibility
-- 🎨 Glassmorphism UI with dynamic weather-based backgrounds
-- ⚡ Non-blocking network calls (background thread)
-- 🛡️ Graceful error handling (bad city, no internet, bad API key)
-- 💨 Wind direction shown as compass bearing (N, NE, SSW…)
+- 🌡️ Real-time temperature updates
+- 💧 Humidity information
+- 💨 Wind speed & direction
+- 👁️ Visibility details
+- 🌡️ Feels-like temperature
+
+</td>
+
+<td width="50%">
+
+### 🎨 UI & Performance
+- 🎨 Dynamic weather backgrounds
+- ✨ Glassmorphism-inspired interface
+- ⚡ Responsive & smooth UI
+- 🛡️ Graceful error handling
+- 🧩 Modular project structure
+- 🚀 Background threaded API calls
+
+</td>
+</tr>
+</table>
 
 ---
 
-## 📁 Project Structure
+# 📸 Preview
 
+<div align="center">
+
+```text
+┌───────────────────────────────────────────────────────────────┐
+│ 🔍 Search for a city...                           [ Search ] │
+│                                                               │
+│ ☀️                        Toronto                             │
+│ 43°C                      CA                                  │
+│ Clear Sky                                                    │
+│                                                               │
+│ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌────────────┐        │
+│ │ HUMIDITY │ │ FEELS LK │ │   WIND   │ │ VISIBILITY │        │
+│ │   68%    │ │   45°C   │ │  3.2m/s  │ │    10km    │        │
+│ └──────────┘ └──────────┘ └──────────┘ └────────────┘        │
+└───────────────────────────────────────────────────────────────┘
 ```
+
+</div>
+
+---
+
+# 🗂️ Project Structure
+
+```bash
 weather_app/
-├── main.py                  ← Run this to start the app
-├── config.py                ← API key & all settings
-├── download_assets.py       ← One-time image downloader
-├── requirements.txt         ← Python dependencies
-├── README.md                ← This file
+│
+├── main.py
+├── config.py
+├── download_assets.py
+├── requirements.txt
+├── README.md
 │
 ├── services/
 │   ├── __init__.py
-│   └── weather_service.py   ← OpenWeatherMap API calls
+│   └── weather_service.py
 │
 ├── ui/
 │   ├── __init__.py
-│   ├── main_window.py       ← Main PyQt5 window
-│   ├── components.py        ← Reusable widgets (StatCard etc.)
-│   └── styles.py            ← All QSS stylesheets
+│   ├── main_window.py
+│   ├── components.py
+│   └── styles.py
 │
 ├── utils/
 │   ├── __init__.py
-│   └── helpers.py           ← Pure helper/utility functions
+│   └── helpers.py
 │
 └── assets/
     └── images/
-        ├── README.md        ← Image download instructions
         ├── clear.jpg
         ├── clouds.jpg
         ├── rain.jpg
@@ -76,30 +111,9 @@ weather_app/
 
 ---
 
-## 🛠️ Complete Setup Guide (Step by Step)
+# 🚀 Setup Guide
 
-Follow every step in order. Do not skip any.
-
----
-
-### Step 1 — Install Python
-
-Make sure Python 3.8 or newer is installed.
-
-```bash
-python --version
-# Should print something like: Python 3.10.x
-```
-
-If Python is not installed, download it from https://www.python.org/downloads/
-and install it.  During installation on Windows, **tick "Add Python to PATH"**.
-
----
-
-### Step 2 — Download / Clone the Project
-
-If you received a ZIP file, extract it.
-If you are using Git:
+## 1️⃣ Clone Repository
 
 ```bash
 git clone <your-repo-url>
@@ -108,164 +122,132 @@ cd weather_app
 
 ---
 
-### Step 3 — Create a Virtual Environment
+## 2️⃣ Create Virtual Environment
 
-A virtual environment keeps the project's libraries isolated from your
-system Python, preventing version conflicts.
+### 🪟 Windows
 
-**Windows (Command Prompt or PowerShell):**
-```cmd
+```bash
 python -m venv venv
+venv\Scripts\activate
 ```
 
-**macOS / Linux:**
+### 🍎 Linux / macOS
+
 ```bash
 python3 -m venv venv
-```
-
-You should now see a folder called `venv/` inside the project.
-
----
-
-### Step 4 — Activate the Virtual Environment
-
-You must activate the venv **every time** you open a new terminal session.
-
-**Windows (Command Prompt):**
-```cmd
-venv\Scripts\activate.bat
-```
-
-**Windows (PowerShell):**
-```powershell
-venv\Scripts\Activate.ps1
-```
-
-> ⚠️ If PowerShell blocks scripts, run this once first:
-> `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
-
-**macOS / Linux:**
-```bash
 source venv/bin/activate
 ```
 
-When active, your terminal prompt will start with `(venv)`.
-
 ---
 
-### Step 5 — Install Dependencies
-
-With the virtual environment active, install all required libraries:
+## 3️⃣ Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-This installs:
-- **PyQt5** — the desktop GUI framework
-- **requests** — HTTP library for API calls
+---
 
-> 💡 On some Linux systems, PyQt5 also needs system packages:
-> ```bash
-> sudo apt-get install python3-pyqt5   # Ubuntu/Debian
-> sudo dnf install python3-qt5         # Fedora
-> ```
+## 4️⃣ Get OpenWeatherMap API Key
+
+1. Visit https://openweathermap.org/api
+2. Create a free account
+3. Generate your API key
+4. Copy the key
 
 ---
 
-### Step 6 — Get a Free OpenWeatherMap API Key
+## 5️⃣ Add API Key
 
-1. Go to https://openweathermap.org/api
-2. Click **"Sign Up"** (it's free)
-3. After signing in, go to **"API Keys"** in your account dashboard
-4. Copy the default key (or create a new one)
-5. ⚠️ **New keys take up to 2 hours to activate** — wait before testing
-
----
-
-### Step 7 — Add Your API Key to the Project
-
-Open `config.py` in any text editor and replace the placeholder:
+Open `config.py`
 
 ```python
-# BEFORE:
-API_KEY = "YOUR_API_KEY_HERE"
-
-# AFTER (example):
-API_KEY = "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4"
+API_KEY = "YOUR_API_KEY"
 ```
-
-Save the file.
 
 ---
 
-### Step 8 — Download Background Images
-
-Run the asset downloader to fetch weather background images automatically:
+## 6️⃣ Download Weather Assets
 
 ```bash
 python download_assets.py
 ```
 
-This downloads 7 images (~3 MB total) into `assets/images/`.
-
-> ⚠️ If your internet blocks Unsplash, follow the manual instructions
-> in `assets/images/README.md`.
-
 ---
 
-### Step 9 — Run the Application
+## 7️⃣ Run Application
 
 ```bash
 python main.py
 ```
 
-The WeatherLens window will open.
-Type any city name (e.g. `London`, `Mumbai`, `New York`) and press
-**Enter** or click **Search**.
+---
+
+# ⚙️ Configuration
+
+All application settings are available inside `config.py`.
+
+| Setting | Description |
+|----------|-------------|
+| `API_KEY` | OpenWeatherMap API key |
+| `UNITS` | metric / imperial |
+| `WINDOW_W` | Window width |
+| `WINDOW_H` | Window height |
+| `REQUEST_TIMEOUT` | API timeout |
+| `WEATHER_BACKGROUNDS` | Weather background mapping |
+| `WEATHER_ICONS` | Weather icon mapping |
 
 ---
 
-## ⚙️ Configuration Options
+# 📦 Dependencies
 
-All settings are in `config.py`.
+<div align="center">
 
-| Setting              | Default   | Description                              |
-|----------------------|-----------|------------------------------------------|
-| `API_KEY`            | (yours)   | OpenWeatherMap API key                   |
-| `UNITS`              | `"metric"`| `"metric"` °C · `"imperial"` °F          |
-| `WINDOW_W / H`       | 900×600   | Default window size                      |
-| `REQUEST_TIMEOUT`    | 10        | Seconds before network timeout           |
-| `WEATHER_BACKGROUNDS`| (dict)    | Maps weather condition → image file      |
-| `WEATHER_ICONS`      | (dict)    | Maps weather condition → emoji           |
+| Library | Purpose |
+|----------|----------|
+| **PyQt5** | GUI Framework |
+| **requests** | API Communication |
+
+</div>
 
 ---
 
-## 🐛 Common Issues & Fixes
+# 🐛 Common Issues
 
-| Problem                              | Solution                                         |
-|--------------------------------------|--------------------------------------------------|
-| `ModuleNotFoundError: PyQt5`         | Run `pip install -r requirements.txt`            |
-| `City not found`                     | Check spelling; try English city name            |
-| `Invalid API key`                    | Double-check `config.py`; wait 2h after signup  |
-| `No internet connection`             | Check network; firewall may block the API        |
-| Background is plain dark blue        | Run `python download_assets.py`                  |
-| App won't start on Linux             | Install `python3-pyqt5` via your package manager |
-| PowerShell blocks `Activate.ps1`     | Run `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` |
+| Problem | Solution |
+|----------|----------|
+| `ModuleNotFoundError: PyQt5` | Install dependencies using `pip install -r requirements.txt` |
+| `Invalid API Key` | Verify API key in `config.py` |
+| `City not found` | Check city spelling |
+| Background not showing | Run `python download_assets.py` |
+| No internet connection | Check network/firewall |
 
 ---
 
-## 📦 Dependencies
+# 🌟 Future Improvements
 
-| Library    | Version  | Purpose                       |
-|------------|----------|-------------------------------|
-| PyQt5      | ≥ 5.15   | Desktop GUI framework         |
-| requests   | ≥ 2.28   | HTTP requests to the API      |
+- 🌍 7-Day Forecast
+- 📍 Auto Location Detection
+- 🌙 Dark / Light Theme
+- 📊 Weather Charts
+- 🔔 Weather Notifications
+- 💾 Offline Weather Cache
 
 ---
 
-## 📄 License
+# 📄 License
 
-This project is provided for educational and personal use.
-Background images are from Unsplash (free-to-use licence).
-Weather data is from OpenWeatherMap (free tier).
+This project is intended for educational and personal use.
+
+- Weather Data → OpenWeatherMap
+- Background Images → Unsplash
+
+---
+
+<div align="center">
+
+### ⭐ If you like this project, consider giving it a star!
+
+Made with ❤️ using Python & PyQt5
+
+</div>
